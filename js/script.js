@@ -88,3 +88,32 @@ const observer = new IntersectionObserver((entries) => {
 
 revealTargets.forEach(el => observer.observe(el));
 
+/* ---------- Theme toggle ---------- */
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = themeToggle.querySelector('i');
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-bs-theme', theme);
+  // In dark mode show a sun (click for light); in light mode show a moon
+  themeIcon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+}
+
+let savedTheme = 'dark';
+try {
+  savedTheme = localStorage.getItem('theme') || 'dark';
+} catch (e) {
+  console.warn('Local Storage unavailable:', e);
+}
+applyTheme(savedTheme);
+
+themeToggle.addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('data-bs-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try {
+    localStorage.setItem('theme', next);
+  } catch (e) {
+    console.warn('Could not save theme:', e);
+  }
+});
+
