@@ -228,3 +228,13 @@ a { text-decoration: none; }
   .timeline { padding-left: 20px; }
   .timeline-item::before { left: -31px; }
 }
+
+/* ---------- Scroll-to-top button ---------- */
+#scrollTopBtn {
+  position: fixed; bottom: 25px; right: 25px; z-index: 999;
+  width: 46px; height: 46px; border: none; border-radius: 50%;
+  background: var(--gradient); color: #fff;
+  opacity: 0; visibility: hidden; transform: translateY(20px);
+  transition: all 0.3s;
+}
+#scrollTopBtn.show { opacity: 1; visibility: visible; transform: translateY(0); }
