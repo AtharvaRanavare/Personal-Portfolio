@@ -209,3 +209,22 @@ a { text-decoration: none; }
 .form-control { background: var(--bg); border: 1px solid var(--border); color: var(--text); }
 .form-control:focus { background: var(--bg); color: var(--text); border-color: var(--purple); box-shadow: 0 0 0 0.2rem rgba(139, 92, 246, 0.25); }
 .footer { padding: 1.5rem 0; background: var(--bg-alt); color: var(--muted); border-top: 1px solid var(--border); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991px) {
+  .hero { text-align: center; padding-bottom: 40px; }
+  .hero-intro { margin-left: auto; margin-right: auto; }
+  .hero .d-flex { justify-content: center; }
+  .profile-img { width: 220px; height: 220px; }
+  .navbar-collapse { background: var(--card); padding: 1rem; border-radius: 12px; margin-top: 0.5rem; }
+  .theme-btn { margin-top: 0.5rem; }
+}
+
+@media (max-width: 576px) {
+  .section { padding: 60px 0; }
+  .hero-name { font-size: 2.3rem; }
+  .hero-headline { font-size: 1.15rem; }
+  .card-custom { padding: 1.25rem; }
+  .timeline { padding-left: 20px; }
+  .timeline-item::before { left: -31px; }
+}
