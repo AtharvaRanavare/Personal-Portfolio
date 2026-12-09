@@ -176,3 +176,6 @@ Object.keys(rules).forEach(id => {
     if (rules[id](e.target.value)) e.target.classList.remove('is-invalid');
   });
 });
+
+/* ---------- Footer year ---------- */
+document.getElementById('year').textContent = new Date().getFullYear();
