@@ -281,13 +281,67 @@
     </div>
   </div>
 </section>
-    <!-- CERTIFICATIONS -->
+
     <!-- CONTACT -->
+  <section id="contact" class="section bg-alt">
+  <div class="container">
+    <h2 class="section-title">Contact Me</h2>
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="card-custom h-100">
+          <h4>Let's connect</h4>
+          <p>I'm open to internships and entry-level opportunities.</p>
+          <ul class="info-list">
+            <li><i class="fa-solid fa-envelope"></i> <a href="mailto:[YOUR-EMAIL]">[YOUR-EMAIL]</a></li>
+            <li><i class="fa-brands fa-linkedin"></i> <a href="[LINKEDIN-URL]" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><i class="fa-brands fa-github"></i> <a href="[GITHUB-URL]" target="_blank" rel="noopener">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <form id="contactForm" class="card-custom" novalidate>
+          <div class="alert alert-info small">
+            <i class="fa-solid fa-circle-info me-1"></i>
+            This form is <strong>frontend-only</strong>. It checks your input but does <strong>not</strong> send messages.
+            Please email me directly instead.
+          </div>
+          <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="name">
+            <div class="invalid-feedback">Please enter your name (at least 2 characters).</div>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email">
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+          </div>
+          <div class="mb-3">
+            <label for="subject" class="form-label">Subject</label>
+            <input type="text" class="form-control" id="subject">
+            <div class="invalid-feedback">Please enter a subject (at least 3 characters).</div>
+          </div>
+          <div class="mb-3">
+            <label for="message" class="form-label">Message</label>
+            <textarea class="form-control" id="message" rows="5"></textarea>
+            <div class="invalid-feedback">Message must be at least 10 characters.</div>
+          </div>
+          <button type="submit" class="btn btn-gradient">Send Message</button>
+          <div id="formStatus" class="mt-3" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
   </main>
 
   <!-- FOOTER -->
+  <footer class="footer text-center">
+  <p class="mb-0">&copy; <span id="year">2026</span> [YOUR NAME]. Built with HTML, CSS, JavaScript and Bootstrap.</p>
+</footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/script.js"></script>
+<button id="scrollTopBtn" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up"></i></button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
 </body>
 </html>
