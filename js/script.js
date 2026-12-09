@@ -117,3 +117,62 @@ themeToggle.addEventListener('click', () => {
   }
 });
 
+/* ---------- Project filtering ---------- */
+const filterButtons = document.querySelectorAll('.filter-btn');
+const projectItems = document.querySelectorAll('.project-item');
+
+filterButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    filterButtons.forEach(b => b.classList.remove('active'));
+    button.classList.add('active');
+
+    const filter = button.dataset.filter;
+    projectItems.forEach(item => {
+      const show = filter === 'all' || item.dataset.category === filter;
+      item.classList.toggle('d-none', !show);   // Bootstrap's "display: none"
+    });
+  });
+});
+
+/* ---------- Contact form validation (frontend only) ---------- */
+const contactForm = document.getElementById('contactForm');
+const formStatus = document.getElementById('formStatus');
+
+const rules = {
+  name:    value => value.trim().length >= 2,
+  email:   value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()),
+  subject: value => value.trim().length >= 3,
+  message: value => value.trim().length >= 10
+};
+
+contactForm.addEventListener('submit', (event) => {
+  event.preventDefault();   // stop the page from reloading
+  let allValid = true;
+
+  Object.keys(rules).forEach(id => {
+    const field = document.getElementById(id);
+    const ok = rules[id](field.value);
+    field.classList.toggle('is-invalid', !ok);
+    field.classList.toggle('is-valid', ok);
+    if (!ok) allValid = false;
+  });
+
+  if (!allValid) {
+    formStatus.className = 'mt-3 alert alert-danger';
+    formStatus.textContent = 'Please fix the highlighted fields and try again.';
+    return;
+  }
+
+  // No backend, so nothing is actually sent.
+  formStatus.className = 'mt-3 alert alert-success';
+  formStatus.textContent = 'Your input is valid. Note: this form is frontend-only and no message was sent. Please email me directly.';
+  contactForm.reset();
+  contactForm.querySelectorAll('.form-control').forEach(f => f.classList.remove('is-valid', 'is-invalid'));
+});
+
+// Clear an error as soon as the user fixes the field
+Object.keys(rules).forEach(id => {
+  document.getElementById(id).addEventListener('input', (e) => {
+    if (rules[id](e.target.value)) e.target.classList.remove('is-invalid');
+  });
+});
