@@ -42,3 +42,49 @@ navLinks.forEach(link => {
     }
   });
 });
+
+/* ---------- Typing animation ---------- */
+const typedText = document.getElementById('typed-text');
+const words = ['Software Development', 'Data Analysis', 'Full-Stack Web Apps', 'Problem Solving'];
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function type() {
+  const word = words[wordIndex];
+  typedText.textContent = word.substring(0, charIndex);
+
+  if (!deleting && charIndex < word.length) {
+    charIndex++;
+    setTimeout(type, 100);
+  } else if (!deleting) {
+    deleting = true;
+    setTimeout(type, 1500);          // pause at full word
+  } else if (charIndex > 0) {
+    charIndex--;
+    setTimeout(type, 50);
+  } else {
+    deleting = false;
+    wordIndex = (wordIndex + 1) % words.length;
+    setTimeout(type, 300);
+  }
+}
+type();
+
+/* ---------- Scroll reveal ---------- */
+const revealTargets = document.querySelectorAll(
+  '.about-text, .skill-category, .project-item, .timeline-item, .cert-card, #contact .card-custom'
+);
+revealTargets.forEach(el => el.classList.add('reveal'));
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);   // animate only once
+    }
+  });
+}, { threshold: 0.15 });
+
+revealTargets.forEach(el => observer.observe(el));
+
