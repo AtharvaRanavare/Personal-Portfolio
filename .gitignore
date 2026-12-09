@@ -9,3 +9,9 @@ Thumbs.db
 # Logs and temporary files
 *.log
 *.tmp
+
+# Secrets (never commit these)
+.env
+
+# Raw design files or large unused images
+*.psd
