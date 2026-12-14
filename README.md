@@ -1,5 +1,4 @@
-# Personal Portfolio Website - Main Branch Version
-
+# Personal Portfolio Website
 A modern, responsive personal portfolio showcasing my education, skills, projects, experience and certifications.
 
 ## Overview
