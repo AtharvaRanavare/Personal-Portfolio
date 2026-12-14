@@ -2,8 +2,6 @@
 
 A modern, responsive personal portfolio showcasing my education, skills, projects, experience and certifications.
 
-**Live site:** [ADD GITHUB PAGES URL]
-
 ## Overview
 Built as a beginner-level frontend project using only HTML, CSS, JavaScript and Bootstrap, with no frameworks or backend.
 
@@ -38,19 +36,6 @@ Personal-Portfolio/
 │   └── screenshots/
 └── assets/resume.pdf
 ```
-
-## Installation and Running
-```bash
-git clone https://github.com/YOUR-USERNAME/Personal-Portfolio.git
-cd Personal-Portfolio
-```
-Open `index.html` in a browser, or use the VS Code Live Server extension.
-
-## Screenshots
-| Desktop | Mobile |
-|---|---|
-| ![Desktop](images/screenshots/desktop.png) | ![Mobile](images/screenshots/mobile.png) |
-
 ## Future Enhancements
 - Connect the contact form to a service such as Formspree or EmailJS
 - Add a blog section
@@ -58,8 +43,4 @@ Open `index.html` in a browser, or use the VS Code Live Server extension.
 - Improve accessibility and performance scores
 
 ## Author
-**[YOUR NAME]** - B.Tech CSE, MIT World Peace University, Pune
-[LinkedIn](LINKEDIN-URL) | [GitHub](GITHUB-URL) | [EMAIL]
-
-## Repository
-https://github.com/YOUR-USERNAME/Personal-Portfolio
+**[Digvijay Ranavare]** - B.Tech CSE, MIT World Peace University, Pune
